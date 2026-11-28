@@ -1,0 +1,573 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+body {
+  font-family: ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #f3f5f9;
+  color: #1e293b;
+}
+
+/* ---------- Print: only the .print-area (invoice / prescription) prints --- */
+.print-area {
+  display: none;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 24px;
+    background: #fff;
+    color: #000;
+  }
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+  /* Named pages so each clinic's chosen paper format is honoured. */
+  @page a4page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+  @page thermal80 {
+    size: 80mm 297mm;
+    margin: 2mm;
+  }
+  @page thermal58 {
+    size: 58mm 297mm;
+    margin: 2mm;
+  }
+}
+
+/* ---------- Neumorphic login (design matched to the reel Shahid shared, 19 Nov 2026) --- */
+.neu-page {
+  font-family: 'Poppins', ui-sans-system, system-ui, sans-serif;
+  background: #e4e8ec;
+}
+.neu-circle {
+  position: absolute;
+  border-radius: 9999px;
+  background: #e4e8ec;
+  box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.6), -8px -8px 16px rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+}
+.neu-card {
+  background: #e3e7eb;
+  border-radius: 32px;
+  box-shadow:
+    10px 10px 24px rgba(163, 177, 198, 0.55),
+    -10px -10px 24px rgba(255, 255, 255, 0.9),
+    0 24px 48px rgba(28, 33, 41, 0.1);
+}
+.neu-badge {
+  width: 92px;
+  height: 92px;
+  border-radius: 9999px;
+  background: #e9edf1;
+  box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.6), -8px -8px 16px rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+.neu-field {
+  position: relative;
+}
+.neu-input {
+  width: 100%;
+  background: #e2e6eb;
+  border: none;
+  outline: none;
+  border-radius: 16px;
+  padding: 24px 46px 9px 18px;
+  font-size: 15px;
+  color: #1c2129;
+  box-shadow: inset 6px 6px 12px rgba(163, 177, 198, 0.55), inset -6px -6px 12px rgba(255, 255, 255, 0.9);
+  transition: box-shadow 0.25s ease;
+}
+.neu-input:focus {
+  box-shadow: inset 7px 7px 14px rgba(163, 177, 198, 0.7), inset -7px -7px 14px rgba(255, 255, 255, 0.95);
+}
+.neu-input-flat {
+  padding: 14px 18px;
+}
+.neu-field label {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  color: #7c8593;
+  pointer-events: none;
+  transition: all 0.22s ease;
+}
+.neu-field input:focus + label,
+.neu-field input:not(:placeholder-shown) + label {
+  top: 15px;
+  font-size: 11.5px;
+  color: #6b7482;
+}
+.neu-line {
+  position: absolute;
+  left: 50%;
+  bottom: 7px;
+  transform: translateX(-50%);
+  width: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: #0173f5;
+  transition: width 0.3s ease;
+}
+.neu-field input:focus ~ .neu-line {
+  width: 44px;
+}
+.neu-eye {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8a93a0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+}
+.neu-eye:hover {
+  color: #0173f5;
+}
+.neu-btn {
+  width: 100%;
+  background: #eceff2;
+  color: #0173f5;
+  font-weight: 700;
+  font-size: 16px;
+  border: none;
+  border-radius: 16px;
+  padding: 14px;
+  cursor: pointer;
+  box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.6), -8px -8px 16px rgba(255, 255, 255, 0.9);
+  transition: all 0.25s ease;
+}
+.neu-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1b9bf0, #0173f5);
+  color: #fff;
+}
+.neu-btn:active:not(:disabled) {
+  box-shadow: inset 6px 6px 12px rgba(163, 177, 198, 0.55), inset -6px -6px 12px rgba(255, 255, 255, 0.9);
+}
+.neu-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* ---------- Login mascot (added 25 Nov 2026: the reel's character animation
+   only — the neumorphic theme above is untouched). New classes only.
+   Layout: the mascot stands beside the card on wide screens; on narrow
+   screens the stage stacks and he shrinks above the card so he never
+   overlaps or crowds the form. --- */
+.neu-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  max-width: 28rem;
+}
+.neu-mascot {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  animation: neuMascotWalkIn 1.8s cubic-bezier(0.22, 0.8, 0.32, 1) both;
+}
+.neu-mascot svg {
+  height: 148px;
+  width: auto;
+  animation:
+    neuMascotBob 0.36s ease-in-out 5,
+    neuMascotIdle 3.4s ease-in-out 1.9s infinite;
+}
+.neu-mascot-shadow {
+  width: 104px;
+  height: 15px;
+  border-radius: 50%;
+  background: rgba(163, 177, 198, 0.45);
+  margin-top: -4px;
+  animation: neuMascotShadowPulse 3.4s ease-in-out 1.9s infinite;
+}
+.neu-mascot-leg {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+.neu-mascot-leg-a {
+  animation: neuMascotLegSwing 0.36s ease-in-out 5;
+}
+.neu-mascot-leg-b {
+  animation: neuMascotLegSwing 0.36s ease-in-out -0.18s 5;
+}
+.neu-mascot-case {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  opacity: 0;
+  animation: neuMascotCaseDown 0.45s ease-out 1.65s both;
+}
+@keyframes neuMascotWalkIn {
+  from {
+    transform: translateX(-42vw);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes neuMascotBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes neuMascotIdle {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-1deg);
+  }
+}
+@keyframes neuMascotLegSwing {
+  0%,
+  100% {
+    transform: rotate(8deg);
+  }
+  50% {
+    transform: rotate(-8deg);
+  }
+}
+@keyframes neuMascotCaseDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-18px) rotate(-4deg);
+  }
+  15% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+  85% {
+    opacity: 1;
+    transform: translateY(-3px) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+@keyframes neuMascotShadowPulse {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scaleX(0.88);
+    opacity: 0.6;
+  }
+}
+@media (min-width: 860px) {
+  .neu-stage {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 34px;
+    width: auto;
+    max-width: none;
+  }
+  .neu-mascot svg {
+    height: 300px;
+  }
+  .neu-mascot-shadow {
+    width: 168px;
+  }
+}
+@media (min-width: 1150px) {
+  .neu-mascot svg {
+    height: 356px;
+  }
+  .neu-mascot-shadow {
+    width: 196px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .neu-mascot,
+  .neu-mascot svg,
+  .neu-mascot-shadow,
+  .neu-mascot-leg-a,
+  .neu-mascot-leg-b {
+    animation: none;
+  }
+  .neu-mascot-case {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* ---------- Lamp login (28 Nov 2026) ----------
+   Dark room + floor lamp + pull chain, from the owner's reel.
+   The login card is visible only while the lamp is lit (.lamp-on).
+   Auth flow and forms are unchanged; only the login page uses these. */
+.lamp-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(#0a0b10 0%, #0a0b10 78%, #05060a 78%, #05060a 100%);
+  transition: background 1.2s ease;
+}
+.lamp-page.lamp-on {
+  background: linear-gradient(#101018 0%, #101018 78%, #0a0a10 78%, #0a0a10 100%);
+}
+.lamp-page::after {
+  content: "";
+  position: absolute; left: 0; right: 0; top: 78%; height: 1px;
+  background: rgba(255,255,255,.05);
+}
+.lamp-floor-glow {
+  position: absolute; left: 50%; top: 74%;
+  width: 900px; height: 220px; transform: translateX(-16%);
+  background: radial-gradient(closest-side, rgba(255,180,80,.28), rgba(255,180,80,0) 70%);
+  filter: blur(6px); opacity: 0; transition: opacity 1.1s ease .15s;
+  pointer-events: none;
+}
+.lamp-on .lamp-floor-glow { opacity: 1; }
+
+.lamp-stage {
+  position: relative; z-index: 2;
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  gap: 4vw; padding: 24px;
+}
+
+.lamp-card {
+  width: 400px; max-width: 90vw;
+  padding: 34px 32px 26px;
+  border-radius: 22px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.15);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  opacity: 0; transform: translateY(26px) scale(.97);
+  pointer-events: none;
+  transition: opacity .8s ease .3s, transform .8s cubic-bezier(.2,.8,.25,1) .3s;
+}
+.lamp-on .lamp-card { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+
+.lamp-badge {
+  width: 76px; height: 76px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.15);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 10px 26px rgba(0,0,0,.4);
+}
+
+.lamp-field label {
+  display: block; font-size: 12px; letter-spacing: .5px;
+  color: rgba(255,255,255,.55); margin-bottom: 7px;
+}
+.lamp-input-wrap { position: relative; }
+.lamp-input {
+  width: 100%; padding: 13px 15px; font-size: 15px; color: #fff;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.14); border-radius: 12px;
+  outline: none; transition: border-color .25s, background .25s;
+}
+.lamp-input::placeholder { color: rgba(255,255,255,.35); }
+.lamp-input:focus { border-color: rgba(255,160,60,.75); background: rgba(255,255,255,.10); }
+.lamp-input:disabled { opacity: .55; }
+.lamp-eye {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  color: rgba(255,255,255,.55); background: none; border: none; cursor: pointer;
+  display: flex; padding: 4px;
+}
+.lamp-eye:hover { color: #ffb066; }
+
+.lamp-btn {
+  width: 100%; padding: 14px;
+  font-size: 16px; font-weight: 600; color: #fff;
+  background: linear-gradient(180deg, #ff8a2a, #f97316);
+  border: none; border-radius: 12px; cursor: pointer;
+  box-shadow: 0 10px 28px rgba(249,115,22,.35);
+  transition: transform .15s ease, box-shadow .25s ease, filter .25s;
+}
+.lamp-btn:hover:not(:disabled) { filter: brightness(1.07); box-shadow: 0 14px 34px rgba(249,115,22,.45); }
+.lamp-btn:active:not(:disabled) { transform: scale(.985); }
+.lamp-btn:disabled { opacity: .6; cursor: default; }
+
+.lamp-wrap { position: relative; width: 300px; height: 640px; flex: 0 0 auto; }
+.lamp-cone {
+  position: absolute; top: 128px; left: 50%;
+  width: 620px; height: 470px; transform: translateX(-50%);
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, rgba(255,196,96,.34), rgba(255,176,72,.12) 55%, rgba(255,176,72,0) 100%);
+  filter: blur(7px);
+  opacity: 0; transition: opacity 1s ease .1s;
+  pointer-events: none;
+}
+.lamp-on .lamp-cone { opacity: 1; }
+.lamp-halo {
+  position: absolute; top: 40px; left: 50%; transform: translateX(-50%);
+  width: 340px; height: 340px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,190,90,.5), rgba(255,170,70,.14) 55%, rgba(255,170,70,0) 72%);
+  opacity: 0; transition: opacity 1s ease;
+  pointer-events: none;
+}
+.lamp-on .lamp-halo { opacity: 1; }
+.lamp-svg { position: absolute; inset: 0; overflow: visible; }
+.lamp-bulb { transition: fill .5s ease; }
+.lamp-on .lamp-bulb { fill: #ffd9a0; }
+.lamp-shade-inner { transition: fill .6s ease; }
+.lamp-on .lamp-shade-inner { fill: #ffb765; }
+
+.lamp-chain-zone {
+  position: absolute; top: 150px; right: 6px; width: 60px; height: 200px;
+  cursor: pointer; z-index: 6; outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.lamp-chain {
+  position: absolute; top: 0; left: 50%;
+  display: flex; flex-direction: column; align-items: center;
+  transform-origin: top center;
+  transition: transform .18s ease;
+}
+.lamp-chain-pulled { transform: translateY(12px); }
+.lamp-chain-swing { animation: lamp-swing 3.2s ease-in-out infinite; }
+@keyframes lamp-swing {
+  0%, 100% { transform: rotate(1.6deg); }
+  50% { transform: rotate(-1.6deg); }
+}
+.lamp-chain-links {
+  width: 3px; height: 118px;
+  background-image: radial-gradient(circle, #c9ccd6 2.1px, rgba(0,0,0,0) 2.6px);
+  background-size: 3px 11px; background-repeat: repeat-y;
+  opacity: .85;
+}
+.lamp-chain-knob {
+  margin-top: 4px; width: 17px; height: 26px; border-radius: 9px;
+  background: linear-gradient(180deg, #e8b06a, #b97c2e);
+  box-shadow: 0 3px 8px rgba(0,0,0,.6), inset 0 1px 2px rgba(255,255,255,.5);
+}
+.lamp-hint {
+  position: absolute; top: 168px; left: 50%; transform: translateX(-50%);
+  white-space: nowrap; font-size: 11px; letter-spacing: 2.5px;
+  color: rgba(255,255,255,.55);
+  animation: lamp-pulse 2.2s ease-in-out infinite;
+}
+@keyframes lamp-pulse { 0%, 100% { opacity: .35; } 50% { opacity: .95; } }
+.lamp-on .lamp-hint { color: rgba(255,200,130,.75); }
+
+@media (max-width: 760px) {
+  .lamp-stage { flex-direction: column; gap: 0; justify-content: flex-start; padding-top: 8px; }
+  .lamp-wrap { transform: scale(.62); transform-origin: top center; height: 400px; margin-bottom: -30px; }
+  .lamp-card { margin-top: -46px; }
+}
+
+.print-format-a4 {
+  page: a4page;
+}
+.print-format-thermal80 {
+  page: thermal80;
+}
+.print-format-thermal58 {
+  page: thermal58;
+}
+
+/* ---------- Lantern sidebar navigation (from the owner's reel) ----------
+   A lantern rides the sidebar menu: it follows the mouse, lights the item
+   it rests on (warm label glow + lit dot), and can be dragged. The active
+   page is wherever the lantern rests when the mouse leaves. */
+.lt-spill {
+  position: absolute;
+  left: 30px;
+  width: 340px;
+  height: 340px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255,166,66,.28) 0%, rgba(255,140,40,.12) 34%, rgba(255,140,40,0) 68%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 0;
+}
+.lt-lantern {
+  position: absolute;
+  left: 30px;
+  z-index: 20;
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  touch-action: none;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,.6));
+}
+.lt-lantern:active { cursor: grabbing; }
+.lt-hang {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 2px;
+  height: 30px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(74,53,32,0), #4a3520);
+}
+.lt-link { color: #94a3b8; }
+.lt-link.lt-lit {
+  color: #ffd9a0;
+  background: linear-gradient(90deg, rgba(255,166,66,.10), rgba(255,166,66,0) 72%);
+}
+.lt-link.lt-lit .lt-label {
+  text-shadow: 0 0 14px rgba(255,166,66,.85), 0 0 34px rgba(255,150,50,.35);
+  font-weight: 500;
+}
+.lt-link.lt-lit .lt-icon { filter: drop-shadow(0 0 6px rgba(255,166,66,.85)); }
+.lt-pip {
+  margin-left: auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #ffb45e;
+  box-shadow: 0 0 10px 2px rgba(255,166,66,.75);
+  opacity: 0;
+  transform: scale(.4);
+  transition: opacity .3s ease, transform .3s ease;
+}
+.lt-link.lt-lit .lt-pip { opacity: 1; transform: scale(1); }
+.lt-flame-scale { transform-origin: 50% 88%; transform-box: fill-box; }
+.lt-flame-core {
+  transform-origin: 50% 88%;
+  transform-box: fill-box;
+  animation: lt-flick 1.6s ease-in-out infinite;
+}
+@keyframes lt-flick {
+  0%, 100% { transform: scale(1,1) skewX(0deg); }
+  25% { transform: scale(.96,1.05) skewX(1.6deg); }
+  55% { transform: scale(1.03,.97) skewX(-1.4deg); }
+  78% { transform: scale(.98,1.03) skewX(.8deg); }
+}
